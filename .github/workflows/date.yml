@@ -1,0 +1,19 @@
+name: Date actuelle
+
+on:
+  workflow_dispatch:
+
+jobs:
+  afficher-date:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer la date actuelle
+        id: heure
+        uses: josStorer/get-current-time@v2
+        with:
+          format: DD/MM/YYYY
+          timezone: Europe/Brussels
+
+      - name: Afficher la date au format français
+        run: echo "Nous sommes le ${{ steps.heure.outputs.formattedTime }}"
