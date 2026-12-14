@@ -1,0 +1,22 @@
+name: Version de Node
+
+on:
+  workflow_dispatch:
+
+jobs:
+  node-version:
+    name: Node ${{ matrix.version_node }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        version_node: [18, 20, 22]
+
+    steps:
+      - name: Installer Node.js
+        uses: actions/setup-node@v6.1.0
+        with:
+          node-version: ${{ matrix.version_node }}
+
+      - name: Afficher la version installée
+        run: node --version
