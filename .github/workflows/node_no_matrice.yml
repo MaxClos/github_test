@@ -1,0 +1,17 @@
+name: Version de Node
+
+on:
+  workflow_dispatch:
+
+jobs:
+  node-version:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Installer Node.js
+        uses: actions/setup-node@v6.1.0
+        with:
+          node-version: 18
+
+      - name: Afficher la version installée
+        run: node --version
